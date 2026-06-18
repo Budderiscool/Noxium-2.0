@@ -1,0 +1,30 @@
+[Unit]
+Description=Multipurpose Discord Bot
+Documentation=https://discord.js.org
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discordbot
+Group=discordbot
+WorkingDirectory=/opt/multipurpose-discord-bot
+ExecStart=/usr/bin/node dist/bot/index.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=discord-bot
+
+# Environment file
+EnvironmentFile=/opt/multipurpose-discord-bot/.env
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/multipurpose-discord-bot/data /opt/multipurpose-discord-bot/logs /opt/multipurpose-discord-bot/configs/guilds
+
+[Install]
+WantedBy=multi-user.target

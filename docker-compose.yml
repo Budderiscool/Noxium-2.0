@@ -1,0 +1,27 @@
+services:
+  discord-bot:
+    build: .
+    container_name: multipurpose-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist SQLite database across container restarts
+      - ./data:/app/data
+      # Persist logs
+      - ./logs:/app/logs
+      # Mount guild configs so you can edit them without rebuilding
+      - ./configs/guilds:/app/configs/guilds:ro
+    # Optional: resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    # Optional: healthcheck (bot doesn't expose HTTP yet, so just check process)
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

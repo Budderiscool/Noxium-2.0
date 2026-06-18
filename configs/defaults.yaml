@@ -1,0 +1,121 @@
+# =========================================================
+# Default Bot Configuration
+# =========================================================
+# This file holds the DEFAULT settings applied to any guild
+# the bot joins, until an admin overrides them with /config
+# or by dropping a YAML file in configs/guilds/<guildId>.yaml.
+#
+# Per-guild overrides are stored in SQLite (set via /config)
+# OR in configs/guilds/<guildId>.yaml (set manually).
+# Precedence: SQLite overrides > guild YAML > this default file.
+
+# The command prefix is unused for slash-only bots but kept
+# for compatibility / future prefix-command modules.
+prefix: "/"
+
+# Master switch for each module. Modules listed here but
+# not installed in code will be ignored.
+modules:
+  moderation: true
+  leveling: true
+  economy: true
+  autoroles: true
+  welcome: true
+  utilities: true
+  config: true
+
+# ---------------------------------------------------------
+# Moderation
+# ---------------------------------------------------------
+moderation:
+  muteRoleId: null
+  modLogChannelId: null
+  dmOnAction: true
+  automod:
+    enabled: false
+    wordFilter: []
+    bypassRoles: []
+    spamThreshold: 5
+    spamWindowSeconds: 3
+    action: "warn"
+  raidProtection:
+    enabled: false
+    joinThreshold: 10
+    joinWindowSeconds: 10
+    action: "kick"
+
+# ---------------------------------------------------------
+# Leveling
+# ---------------------------------------------------------
+leveling:
+  xpPerMessageMin: 15
+  xpPerMessageMax: 25
+  xpCooldownSeconds: 60
+  levelUpChannelId: null
+  levelUpMessage: "GG {user}, you reached level **{level}**!"
+  levelRoles: {}
+  announceLevelUp: true
+  stackRoles: false
+
+# ---------------------------------------------------------
+# Economy
+# ---------------------------------------------------------
+economy:
+  currencyName: "Coins"
+  currencySymbol: ":coin:"
+  dailyAmount: 200
+  dailyCooldownHours: 24
+  messageRewardMin: 1
+  messageRewardMax: 5
+  messageRewardCooldownSeconds: 60
+  startingBalance: 100
+  shop: []
+
+# ---------------------------------------------------------
+# Auto Roles
+# ---------------------------------------------------------
+autoroles:
+  onJoinRoles: []
+  reactionRoles: []
+
+# ---------------------------------------------------------
+# Welcome / Leave
+# ---------------------------------------------------------
+welcome:
+  welcomeChannelId: null
+  leaveChannelId: null
+  welcomeMessage: "Welcome to **{server}**, {user}! You are member #{count}."
+  leaveMessage: "**{user}** has left the server. We'll miss them."
+  welcomeEmbed: true
+
+# ---------------------------------------------------------
+# Logging
+# ---------------------------------------------------------
+logging:
+  channelId: null
+  logMemberJoin: true
+  logMemberLeave: true
+  logMessageDelete: true
+  logMessageEdit: true
+  logVoice: false
+  logRoleChanges: true
+  logChannelChanges: false
+
+# ---------------------------------------------------------
+# Starboard
+# ---------------------------------------------------------
+starboard:
+  enabled: false
+  channelId: null
+  threshold: 5
+  emoji: "⭐"
+  selfStar: false
+
+# ---------------------------------------------------------
+# Auto Voice Channels
+# ---------------------------------------------------------
+autovoice:
+  enabled: false
+  creatorChannelId: null
+  categoryChannelId: null
+  nameTemplate: "{user}'s channel"

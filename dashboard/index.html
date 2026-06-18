@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multipurpose Bot Dashboard</title>
+  <meta name="description" content="Configure your Multipurpose Discord Bot">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">🤖</div>
+        <div>
+          <h1>Multipurpose Bot</h1>
+          <p class="muted">Configuration Dashboard</p>
+        </div>
+      </div>
+      <div id="user-info" class="user-info hidden">
+        <img id="user-avatar" src="" alt="avatar" class="avatar">
+        <div>
+          <div id="user-name" class="user-name"></div>
+          <a href="#" id="logout-link" class="muted small">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login screen -->
+  <main id="login-screen" class="container main">
+    <div class="card login-card">
+      <h2>Welcome 👋</h2>
+      <p class="muted">Sign in with Discord to configure your server's bot settings.</p>
+      <a id="login-btn" class="btn btn-discord" href="#">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/>
+        </svg>
+        Login with Discord
+      </a>
+      <div class="login-info">
+        <p class="small muted">
+          <strong>How it works:</strong>
+        </p>
+        <ol class="small muted">
+          <li>Login with Discord (uses official OAuth — your password is never shared).</li>
+          <li>Pick the server you want to configure.</li>
+          <li>View your bot's current settings.</li>
+          <li>Click "Copy command" to get the exact <code>/config</code> slash command to run in Discord.</li>
+        </ol>
+        <p class="small muted">
+          Need to set your bot's connection URL? <a href="#settings" id="open-settings">Open settings</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main dashboard (shown after login) -->
+  <main id="dashboard" class="container main hidden">
+    <!-- Guild picker -->
+    <section id="guild-picker" class="card">
+      <h2>Your Servers</h2>
+      <p class="muted">Select a server to configure:</p>
+      <div id="guild-list" class="guild-list">
+        <div class="loader">Loading your servers...</div>
+      </div>
+    </section>
+
+    <!-- Guild config (hidden until a guild is selected) -->
+    <section id="guild-config" class="hidden">
+      <div class="card">
+        <button id="back-to-guilds" class="btn btn-secondary btn-sm">← Back to servers</button>
+        <div class="guild-header">
+          <img id="selected-guild-icon" src="" alt="" class="guild-icon">
+          <div>
+            <h2 id="selected-guild-name"></h2>
+            <p class="muted small" id="selected-guild-meta"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bot connection status -->
+      <div id="bot-connection" class="card">
+        <div class="connection-status">
+          <span id="connection-indicator" class="indicator indicator-unknown"></span>
+          <span id="connection-text">Checking bot connection...</span>
+        </div>
+        <div id="connection-help" class="connection-help hidden">
+          <p class="small muted">
+            Your bot is not reachable. To enable live config viewing, run the bot with a public URL
+            (e.g. via <a href="https://ngrok.com" target="_blank">ngrok</a> or
+            <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank">Cloudflare Tunnel</a>)
+            and set <code>BOT_PUBLIC_URL</code> in the bot's <code>.env</code> file.
+          </p>
+          <p class="small">
+            <strong>You can still use this dashboard in "command-builder" mode</strong> —
+            it will generate the slash commands you need to run in Discord.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="modules">Modules</button>
+        <button class="tab-btn" data-tab="moderation">Moderation</button>
+        <button class="tab-btn" data-tab="leveling">Leveling</button>
+        <button class="tab-btn" data-tab="economy">Economy</button>
+        <button class="tab-btn" data-tab="welcome">Welcome</button>
+        <button class="tab-btn" data-tab="logging">Logging</button>
+        <button class="tab-btn" data-tab="starboard">Starboard</button>
+        <button class="tab-btn" data-tab="autovoice">Auto Voice</button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="tab-content">
+        <div id="tab-overview" class="tab-panel active"></div>
+        <div id="tab-modules" class="tab-panel"></div>
+        <div id="tab-moderation" class="tab-panel"></div>
+        <div id="tab-leveling" class="tab-panel"></div>
+        <div id="tab-economy" class="tab-panel"></div>
+        <div id="tab-welcome" class="tab-panel"></div>
+        <div id="tab-logging" class="tab-panel"></div>
+        <div id="tab-starboard" class="tab-panel"></div>
+        <div id="tab-autovoice" class="tab-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="close-settings">×</button>
+      <h2>Dashboard Settings</h2>
+      <p class="muted small">
+        Set the URL where your bot is running. The dashboard will fetch your bot's live config from this URL.
+        Leave empty to use "command-builder" mode.
+      </p>
+      <label>
+        Bot Public URL
+        <input type="url" id="bot-url-input" placeholder="https://your-bot.example.com">
+      </label>
+      <label>
+        Discord Client ID (for OAuth)
+        <input type="text" id="client-id-input" placeholder="1513638261090685128">
+      </label>
+      <button id="save-settings" class="btn btn-primary">Save</button>
+    </div>
+  </div>
+
+  <!-- Command preview modal -->
+  <div id="command-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="close-command">×</button>
+      <h2>Copy & Run this Command</h2>
+      <p class="muted small">Run this in your Discord server:</p>
+      <pre id="command-text" class="command-box"></pre>
+      <div class="modal-actions">
+        <button id="copy-command" class="btn btn-primary">📋 Copy to clipboard</button>
+        <a id="open-discord" class="btn btn-discord" href="#" target="_blank">Open Discord</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="small muted">
+        Multipurpose Discord Bot Dashboard ·
+        <a href="https://github.com" target="_blank">Source on GitHub</a> ·
+        <a href="#" id="footer-settings">Settings</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
